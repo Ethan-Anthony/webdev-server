@@ -14,8 +14,9 @@ export default function EnrollmentRoutes(app, db) {
     }
     return userId;
   };
-  const findAllEnrollments = (req, res) => {
-    res.json(dao.findAllEnrollments());
+  const findAllEnrollments = async (req, res) => {
+    const enrollments = await dao.findAllEnrollments();
+    res.json(enrollments);
   };
   const enrollUserInCourse = (req, res) => {
     const userId = resolveUserId(req, res);
