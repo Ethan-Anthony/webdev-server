@@ -7,6 +7,9 @@ export default function TodoRoutes(app) {
     const filter = completed === undefined ? {} : { completed: completed === "true" };
     res.json(await model.find(filter));
   });
+  app.get("/lab6/todos/:id", async (req, res) => {
+    res.json(await model.findById(req.params.id));
+  });
   app.post("/lab6/todos", async (req, res) => {
     res.json(await model.create(req.body));
   });
@@ -15,7 +18,7 @@ export default function TodoRoutes(app) {
     res.json(await model.findById(req.params.id));
   });
   app.delete("/lab6/todos/:id", async (req, res) => {
-    await model.deleteOne({ _id: req.params.id });
-    res.sendStatus(200);
+    const status = await model.deleteOne({ _id: req.params.id });
+    res.send(status);
   });
 }
